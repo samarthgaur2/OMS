@@ -1,0 +1,97 @@
+spring:
+  application:
+    name: order-service
+  
+  info:
+    app:
+      name: Order Service
+      description: Microservice for managing orders
+      version: 1.0.0
+  
+  datasource:
+    url: jdbc:mariadb://oms-inventory.cbe4csaokbyd.ap-southeast-2.rds.amazonaws.com:3306/oms_order?useSSL=false&useLegacyDatetimeCode=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: {MARIADB_PASSWORD}
+    driver-class-name: org.mariadb.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+        format_sql: true
+    open-in-view: false
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: {RABBITMQ_PASSWORD}
+    listener:
+      simple:
+        acknowledge-mode: auto
+        retry:
+          enabled: true
+          initial-interval: 1000
+          max-attempts: 3
+          multiplier: 2
+
+server:
+  port: 8082
+
+inventory:
+  service:
+    url: http://localhost:8081
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.ecommerce.order: ERROR
+    org.springframework.web: ERROR
+    org.springframework.retry: ERROR
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Retry Configuration
+retry:
+  max-attempts: 3
+  initial-delay: 1000
+  multiplier: 2
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+      show-components: always
+  health:
+    db:
+      enabled: true
+    diskspace:
+      enabled: true
+
+# Rate Limiting Configuration
+rate-limit:
+  order-creation:
+    requests: 10  # Max requests per time window
+    duration: 60  # Time window in seconds (10 requests per minute)
+  general:
+    requests: 100  # Max requests per time window for other endpoints
+    duration: 60   # Time window in seconds (100 requests per minute)
+

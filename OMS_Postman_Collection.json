@@ -1,0 +1,514 @@
+{
+	"info": {
+		"_postman_id": "oms-microservices-collection",
+		"name": "Order Management System (OMS) - Microservices",
+		"description": "Complete API collection for Inventory Service and Order Service microservices",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "oms-collection"
+	},
+	"item": [
+		{
+			"name": "Inventory Service",
+			"item": [
+				{
+					"name": "Create or Update Inventory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"PROD-001\",\n  \"quantity\": 100,\n  \"unitPrice\": 29.99\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/inventory",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"inventory"
+							]
+						},
+						"description": "Creates a new inventory entry or updates existing one"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Inventory by Product ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/inventory/:productId",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								":productId"
+							],
+							"variable": [
+								{
+									"key": "productId",
+									"value": "PROD-001"
+								}
+							]
+						},
+						"description": "Retrieves inventory information for a specific product"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Inventories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/inventory",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"inventory"
+							]
+						},
+						"description": "Retrieves all inventory entries"
+					},
+					"response": []
+				},
+				{
+					"name": "Reserve Inventory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"PROD-001\",\n  \"quantity\": 5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/inventory/reserve",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								"reserve"
+							]
+						},
+						"description": "Reserves a specific quantity of inventory for a product (used during order processing)"
+					},
+					"response": []
+				},
+				{
+					"name": "Release Inventory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"PROD-001\",\n  \"quantity\": 5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/inventory/release",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								"release"
+							]
+						},
+						"description": "Releases previously reserved inventory (used when order is cancelled)"
+					},
+					"response": []
+				},
+				{
+					"name": "Reduce Inventory",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/inventory/reduce/:productId?quantity=5",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								"reduce",
+								":productId"
+							],
+							"query": [
+								{
+									"key": "quantity",
+									"value": "5"
+								}
+							],
+							"variable": [
+								{
+									"key": "productId",
+									"value": "PROD-001"
+								}
+							]
+						},
+						"description": "Reduces inventory quantity after order confirmation"
+					},
+					"response": []
+				},
+				{
+					"name": "Check Availability",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/inventory/check/:productId?quantity=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								"check",
+								":productId"
+							],
+							"query": [
+								{
+									"key": "quantity",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "productId",
+									"value": "PROD-001"
+								}
+							]
+						},
+						"description": "Checks if sufficient inventory is available for a product"
+					},
+					"response": []
+				},
+				{
+					"name": "Add Stock",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": \"PROD-001\",\n  \"quantity\": 50\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/inventory/add-stock",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"inventory",
+								"add-stock"
+							]
+						},
+						"description": "Adds additional quantity to existing inventory for a product"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/actuator/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Health check endpoint for Inventory Service"
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for managing product inventory"
+		},
+		{
+			"name": "Order Service",
+			"item": [
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"customerId\": \"CUST-001\",\n  \"orderItems\": [\n    {\n      \"productId\": \"PROD-001\",\n      \"quantity\": 2\n    },\n    {\n      \"productId\": \"PROD-002\",\n      \"quantity\": 1,\n      \"unitPrice\": 49.99\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{orderBaseUrl}}/api/v1/orders",
+							"host": [
+								"{{orderBaseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orders"
+							]
+						},
+						"description": "Creates a new order after validating inventory availability. unitPrice is optional - if not provided, it will be fetched from inventory service."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderBaseUrl}}/api/v1/orders/:id",
+							"host": [
+								"{{orderBaseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orders",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Retrieves order information by order ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order by Order Number",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderBaseUrl}}/api/v1/orders/number/:orderNumber",
+							"host": [
+								"{{orderBaseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orders",
+								"number",
+								":orderNumber"
+							],
+							"variable": [
+								{
+									"key": "orderNumber",
+									"value": "ORD-20240101-001"
+								}
+							]
+						},
+						"description": "Retrieves order information by order number"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Orders by Customer ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderBaseUrl}}/api/v1/orders/customer/:customerId",
+							"host": [
+								"{{orderBaseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orders",
+								"customer",
+								":customerId"
+							],
+							"variable": [
+								{
+									"key": "customerId",
+									"value": "CUST-001"
+								}
+							]
+						},
+						"description": "Retrieves all orders for a specific customer"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Orders by Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderBaseUrl}}/api/v1/orders/status/:status",
+							"host": [
+								"{{orderBaseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orders",
+								"status",
+								":status"
+							],
+							"variable": [
+								{
+									"key": "status",
+									"value": "PENDING",
+									"description": "Valid values: PENDING, CONFIRMED, PROCESSING, SHIPPED, DELIVERED, CANCELLED"
+								}
+							]
+						},
+						"description": "Retrieves all orders with a specific status"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order Status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"SHIPPED\"\n}"
+						},
+						"url": {
+							"raw": "{{orderBaseUrl}}/api/v1/orders/:orderNumber/status",
+							"host": [
+								"{{orderBaseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orders",
+								":orderNumber",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "orderNumber",
+									"value": "ORD-20240101-001"
+								}
+							]
+						},
+						"description": "Updates the status of an existing order. Valid status transitions are enforced."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Order",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{orderBaseUrl}}/api/v1/orders/:orderNumber/cancel",
+							"host": [
+								"{{orderBaseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"orders",
+								":orderNumber",
+								"cancel"
+							],
+							"variable": [
+								{
+									"key": "orderNumber",
+									"value": "ORD-20240101-001"
+								}
+							]
+						},
+						"description": "Cancels an existing order and releases reserved inventory"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderBaseUrl}}/actuator/health",
+							"host": [
+								"{{orderBaseUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Health check endpoint for Order Service"
+					},
+					"response": []
+				}
+			],
+			"description": "APIs for managing orders"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://15.134.35.222:8081",
+			"type": "string"
+		},
+		{
+			"key": "orderBaseUrl",
+			"value": "http://15.134.35.222:8082",
+			"type": "string"
+		}
+	]
+}
+
